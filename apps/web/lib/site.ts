@@ -1,6 +1,6 @@
 // The site's identity, written once. The page heading and its <title> read
-// SITE_NAME; the layout's repository link and "Clone & Deploy" button go to
-// SOURCE_URL. Instantiating the site under a new name rewrites both to that
+// SITE_NAME; the layout's (components/layout.tsx) repository link and
+// "Clone & Deploy" button go to SOURCE_URL. Instantiating the site under a new name rewrites both to that
 // name and its repository, so keep them literal and on one line each.
 export const SITE_NAME = "Cron Triggers on Cloudflare"
 export const SOURCE_URL = "https://github.com/sourceplane/cron-starter"

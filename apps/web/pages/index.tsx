@@ -1,5 +1,5 @@
 import type { GetServerSideProps } from 'next'
-import { Layout, Text, Code, Page, Link } from '@vercel/examples-ui'
+import { Text, Code, Page, Link } from '@vercel/examples-ui'
 import Post from '@/components/post'
 import Head from 'next/head'
 import { SITE_NAME, requestOrigin } from '@/lib/site'
@@ -123,4 +123,3 @@ export default function Home({ origin }: Props) {
   )
 }
 
-Home.Layout = Layout

@@ -66,8 +66,9 @@ The deploy lane renders the real id from the root's wiring document.
 "Vercel Cron Jobs Example", the "Vercel Cron Jobs" and "Vercel KV" links,
 the deploy button and the Vercel-hosted thumbnail URL read "Cron Triggers on
 Cloudflare", link to Cloudflare's docs, point at this repository, and serve
-the thumbnail from `public/`. Layout, styles and structure are untouched;
-`@vercel/examples-ui`'s nav still shows its own "Vercel Examples" chrome.
+the thumbnail from `public/`. Styles and structure are untouched;
+`@vercel/examples-ui`'s Vercel nav and footer are replaced by the site's own
+`components/layout.tsx`.
 
 ## CR-H — The deploy lane checked for a config only the build makes (RESOLVED in CR4)
 

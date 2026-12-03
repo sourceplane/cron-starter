@@ -25,7 +25,7 @@ Tailwind the styles.
 | `KV_URL`, `KV_REST_API_URL`, `KV_REST_API_TOKEN`, … | No env vars: the binding's id is rendered into `wrangler.jsonc` from the `cloudflare-kv` root's wiring document |
 | A KV store created in the dashboard | `infra/terraform/cloudflare-kv`: one namespace per environment, id and title published as the `WIRING_CLOUDFLARE_KV` secret |
 | `@vercel/analytics` | `components/analytics.tsx`: the Cloudflare Web Analytics beacon, rendered when `NEXT_PUBLIC_CF_BEACON_TOKEN` is set at build |
-| `@vercel/examples-ui` (layout, nav, text, code, link) | Kept: it is an npm package with no Vercel runtime dependency; its deploy button and repository link point at this repository |
+| `@vercel/examples-ui` (layout, nav, text, code, link) | Styles, text, code, link and button kept: an npm package with no Vercel runtime dependency. Its layout, whose nav and footer showed Vercel's logo, is replaced by `components/layout.tsx`, whose repository link and deploy button point at this repository |
 | Deploy on push | Orun: `apps/web/component.yaml` (`cloudflare-workers-assets-turbo`) renders the config for `$ORUN_ENVIRONMENT`, builds, and deploys `cron-starter-web-{stage,prod}` on merge to `main` once the product is linked; the trigger is part of the Worker's config, so each environment's Worker carries its own |
 
 The seven schedules, side by side (identical five-field expressions, in

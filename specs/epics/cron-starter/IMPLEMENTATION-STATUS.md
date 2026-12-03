@@ -56,12 +56,16 @@ Example" and its description; the deploy button and repository link → this
 repository; the OG/Twitter image `https://cron-template.vercel.app/thumbnail.png`
 → `/thumbnail.png` (the file ships in `public/`).
 
-### `@vercel/examples-ui` 1.0.5 kept
+### `@vercel/examples-ui` 1.0.5 kept, its Layout replaced
 
 It installs and builds; its React peer range (17–18) against React 19 is
-the same pairing upstream's own lockfile carries. Its nav still reads
-"Vercel Examples / solutions / cron" and "More Examples →" links to
-vercel/examples — the package's chrome, not the template's.
+the same pairing upstream's own lockfile carries. Its styles and its text,
+code, link and button components are kept. Its `Layout` is not: that nav
+drew the Vercel logo, a "Vercel Examples / solutions / cron" trail and a
+"More Examples →" link, and its footer read "Created by ▲ Vercel".
+`components/layout.tsx` is the same frame with the site's name and
+repository link in the nav, the "Clone & Deploy" button, and a footer
+naming Cloudflare Workers and Orunbase.
 
 ### The Workers build: `next.config.mjs`, `open-next.config.ts`, tsconfig
 
