@@ -1,27 +1,17 @@
 import type { AppProps } from 'next/app'
-import type { LayoutProps } from '@vercel/examples-ui/layout'
 import Head from 'next/head'
 import { CloudflareWebAnalytics } from '@/components/analytics'
-import { SITE_NAME, SOURCE_URL } from '@/lib/site'
+import Layout from '@/components/layout'
+import { SITE_NAME } from '@/lib/site'
 
-import { getLayout } from '@vercel/examples-ui'
 import '@vercel/examples-ui/globals.css'
 
 function App({ Component, pageProps }: AppProps) {
-  const Layout = getLayout<LayoutProps>(Component)
-
-  // The <title> is the site's name (lib/site.ts), and it and the description
-  // are rendered here rather than through the layout's `title`/`description`
-  // props: the layout's own <Head> does not reach the server-rendered page,
-  // and it would suffix the title with " - Vercel Examples".
+  // The <title> is the site's name (lib/site.ts). The frame is the site's
+  // own (components/layout.tsx): @vercel/examples-ui still supplies the
+  // styles and the text, code and link components, not the Vercel chrome.
   return (
-    <Layout
-      deployButton={{
-        repositoryUrl: SOURCE_URL,
-        customDeployUrl: SOURCE_URL,
-      }}
-      path="solutions/cron"
-    >
+    <Layout>
       <Head>
         <title>{SITE_NAME}</title>
         <meta

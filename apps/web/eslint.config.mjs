@@ -7,11 +7,6 @@ export default defineConfig([
   ...nextTs,
   {
     rules: {
-      // Rules eslint-config-next 16 brings that the template was not written
-      // against, turned off by name rather than rewriting upstream code:
-      // - `getLayout(Component)` in pages/_app.tsx builds the layout during
-      //   render (the @vercel/examples-ui pattern).
-      "react-hooks/static-components": "off",
       // worker.ts imports the generated `.open-next/worker.js` the way the
       // OpenNext custom-worker howto does: `@ts-ignore` with a reason, because
       // the file does not exist before the build and an `@ts-expect-error`
