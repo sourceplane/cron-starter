@@ -5,7 +5,8 @@ and a page shows each one's last run — Vercel's Cron Jobs example
 ([vercel/examples `solutions/cron`](https://github.com/vercel/examples/tree/main/solutions/cron),
 MIT), running on Cloudflare Workers + Static Assets with the schedules
 dispatched from one every-minute **Cron Trigger** on the same Worker and the
-records in a **Workers KV** namespace instead of Vercel KV:
+records in a **SQLite Durable Object** (`lib/run-store.ts`) instead of Vercel
+KV:
 
 - `pages/index.tsx` — the page: the seven intervals, each polling its record
 - `pages/api/cron/[cron].ts` — what a schedule runs: fetches the newest story
@@ -37,5 +38,9 @@ every deploy renders it again from the id the `cloudflare-kv` Terraform root
 published for the environment (`component.yaml`'s `buildCommand`).
 
 One Cron Trigger per deployed environment, two in all, fits the Workers
-Free plan's five per account. KV is eventually consistent, so a record written in one location can read as the
-previous run elsewhere for up to a minute — invisible for "fetched N ago".
+Free plan's five per account. The records are not in Workers KV: the
+every-minute schedule writes 1,440 a day per environment, and Workers Free
+allows 1,000 KV writes a day per account. A Durable Object's storage allows
+100,000 rows a day, and a record is visible to the next read everywhere. The
+`KV` namespace stays bound, unwritten, until the `cloudflare-kv` root is
+retired.

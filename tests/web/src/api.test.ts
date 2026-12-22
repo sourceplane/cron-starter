@@ -2,21 +2,31 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { NextApiRequest, NextApiResponse } from "next";
 
 // The two API routes are the upstream handlers as written (only the kv import
-// changed). The KV binding and Hacker News are mocked; nothing touches the
-// network.
-const store = new Map<string, string>();
-const namespace = {
-  get: vi.fn(async (key: string, type?: string) => {
-    const raw = store.get(key);
-    if (raw === undefined) return null;
-    return type === "json" ? JSON.parse(raw) : raw;
-  }),
-  put: vi.fn(async (key: string, value: string) => {
-    store.set(key, value);
-  }),
-};
+// changed). The RunStoreDO store (its real routes over an in-memory storage) and
+// Hacker News are faked; nothing touches the network. `store` holds what the
+// routes stored, keyed by interval.
+const { store, RUNS } = vi.hoisted(() => {
+  const store = new Map<string, string>();
+  const KV_PATH = "/kv/";
+  const RUNS = {
+    idFromName: (name: string) => name,
+    get: () => ({
+      fetch: async (input: RequestInfo | URL, init?: RequestInit) => {
+        const request = new Request(input as string, init);
+        const key = decodeURIComponent(new URL(request.url).pathname.slice(KV_PATH.length));
+        if (request.method === "PUT") {
+          store.set(key, await request.text());
+          return new Response(null, { status: 204 });
+        }
+        const value = store.get(key);
+        return value === undefined ? new Response("null", { status: 404 }) : new Response(value);
+      },
+    }),
+  };
+  return { store, RUNS };
+});
 vi.mock("@opennextjs/cloudflare", () => ({
-  getCloudflareContext: async () => ({ env: { KV: namespace } }),
+  getCloudflareContext: async () => ({ env: { RUNS } }),
 }));
 
 const newstories = [38001, 38000, 37999];

@@ -23,12 +23,11 @@ metadata:
     its run time, and a page that shows every schedule's last run. Built by
     OpenNext into one Cloudflare Worker with Static Assets whose one
     every-minute Cron Trigger dispatches the seven schedules to its own API
-    routes, the runs in a Workers KV namespace Terraform provisions per
-    environment, and CI that applies the namespace and deploys the Worker to
-    stage and prod on merge. One provider, one consent, one token; the
+    routes, the runs in a SQLite Durable Object, and CI that deploys the
+    Worker to stage and prod on merge. One provider, one consent, one token; the
     Workers Free plan is enough. Live in about thirteen minutes, in one
     landing.
-  tags: [cron, scheduled, cloudflare, nextjs, kv, terraform]
+  tags: [cron, scheduled, cloudflare, nextjs, durable-objects, terraform]
 spec:
   source:
     repo: sourceplane/cron-starter
@@ -39,13 +38,13 @@ spec:
     lede: >
       Scheduled work without a server: one Cron Trigger on a Next.js
       Worker dispatches seven schedules to its own API routes, each run
-      recorded in Workers KV, and the page reads them back. Merge, and the namespace is applied before
-      the Worker that binds it is deployed.
+      recorded in a Durable Object, and the page reads them back. Merge, and
+      the Worker is deployed to stage and prod.
     architecture:
       - layer: Edge
         items: [web (page, API routes, Cron Trigger)]
       - layer: Data
-        items: [Workers KV (cloudflare-kv)]
+        items: [Durable Object (RunStoreDO)]
       - layer: Delivery
         items: [GitHub Actions, OpenNext, Terraform]
     outcome:
