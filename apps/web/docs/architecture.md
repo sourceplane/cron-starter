@@ -13,8 +13,8 @@ Built by the turbo pipeline from `apps/web` and deployed with wrangler.
 
 | Binding  | Kind                 | Source                           |
 | -------- | -------------------- | -------------------------------- |
-| `RUNS`   | Durable Object (SQLite), `RunStoreDO` | the last-run records (`lib/run-store.ts`) |
-| `KV`     | Workers KV namespace | `app_kv_id` from `cloudflare-kv`; no longer written |
+| `KV`     | Workers KV namespace | `app_kv_id` from `cloudflare-kv` |
+| `RUNS`   | Durable Object       | class `RunStoreDO`               |
 | `ASSETS` | Static assets        | `.open-next/assets`              |
 
 Identifiers marked _from_ a component are filled in at deploy time from
