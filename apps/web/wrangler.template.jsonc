@@ -27,7 +27,16 @@
   "triggers": {
     "crons": ["* * * * *"]
   },
-  // The last-run store — Workers KV in place of Vercel KV.
+  // The last-run store — a SQLite Durable Object in place of Vercel KV
+  // (lib/run-store.ts). Not Workers KV: the every-minute schedule writes
+  // 1,440 records a day per environment, and Workers Free allows 1,000 KV
+  // writes a day per account.
+  "durable_objects": {
+    "bindings": [{ "name": "RUNS", "class_name": "RunStoreDO" }]
+  },
+  "migrations": [{ "tag": "runs-v1", "new_sqlite_classes": ["RunStoreDO"] }],
+  // The Workers KV namespace the records lived in before. Nothing writes it
+  // now; it stays bound until the cloudflare-kv infra component is retired.
   "kv_namespaces": [
     {
       "binding": "KV",

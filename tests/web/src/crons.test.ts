@@ -33,6 +33,9 @@ describe("the cron table (lib/crons.ts)", () => {
     expect(json.triggers.crons).toEqual([TRIGGER]);
     expect(json.main).toBe("worker.ts");
     expect(json.kv_namespaces[0].binding).toBe("KV");
+    // The last-run store is a SQLite Durable Object, not Workers KV (lib/run-store.ts).
+    expect(json.durable_objects.bindings).toEqual([{ name: "RUNS", class_name: "RunStoreDO" }]);
+    expect(json.migrations).toEqual([{ tag: "runs-v1", new_sqlite_classes: ["RunStoreDO"] }]);
   });
 });
 

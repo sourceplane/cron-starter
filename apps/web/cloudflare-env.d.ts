@@ -7,6 +7,29 @@
 interface CloudflareEnv {
   KV: KVNamespace
   ASSETS: Fetcher
+  /** The last-run store: RunStoreDO (worker.ts, lib/run-store.ts). */
+  RUNS: DurableObjectNamespace
+}
+
+interface DurableObjectStorage {
+  get<T = unknown>(key: string): Promise<T | undefined>
+  put(key: string, value: unknown): Promise<void>
+}
+
+interface DurableObjectState {
+  readonly storage: DurableObjectStorage
+}
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+interface DurableObjectId {}
+
+interface DurableObjectStub {
+  fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>
+}
+
+interface DurableObjectNamespace {
+  idFromName(name: string): DurableObjectId
+  get(id: DurableObjectId): DurableObjectStub
 }
 
 interface KVNamespace {

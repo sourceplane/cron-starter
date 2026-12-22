@@ -13,7 +13,7 @@ newest Hacker News story and the run time in KV, and a page that polls
 on **Cloudflare Workers + Static Assets** through
 [`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare), with the
 schedules as **Cron Triggers** on the same Worker and the records in a
-**Workers KV** namespace provisioned by Terraform through
+**SQLite Durable Object**, deployed through
 [Orun](https://github.com/sourceplane/orun), and packaged as an **Orun
 baseline**: one command takes a new product from nothing to live on stage
 and prod, in its own repository, under its own name — in ONE landing.
@@ -45,7 +45,9 @@ prod and then deploys the Worker with its id, smoke-tested on a run its
 every-minute trigger recorded; **`02-docs`** records the live deployment
 from probed facts. **[BOOTSTRAP.md](BOOTSTRAP.md)** is the operator guide;
 [docs/phases/](docs/phases/README.md) has a page per phase. The Workers
-Free plan is enough: the product registers one Cron Trigger per Worker.
+Free plan is enough: the product registers one Cron Trigger per Worker, and
+keeps its every-minute records in a Durable Object rather than Workers KV,
+whose free allowance is 1,000 writes a day.
 
 The new repository receives the **product only** — the app, its KV root, its
 tests, its CI, its tooling, a README of its own and its operating contract —

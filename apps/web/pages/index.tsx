@@ -97,11 +97,11 @@ export default function Home({ origin }: Props) {
           </Link>{' '}
           and stored in{' '}
           <Link
-            href="https://developers.cloudflare.com/kv/"
+            href="https://developers.cloudflare.com/durable-objects/"
             target="_blank"
             rel="noreferrer noopener"
           >
-            Workers KV
+            a Durable Object
           </Link>
           .
         </Text>
